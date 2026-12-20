@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>import-test</title></head>
+<body>
+<div id="out">loading...</div>
+<script src="assets/vendor/xlsx.full.min.js"></script>
+<script>
+function s(v){return v==null?'':String(v).trim();}
+function findHeader(rows,keys){for(var i=0;i<Math.min(rows.length,12);i++){var line=(rows[i]||[]).map(s);var hit=keys.filter(function(k){return line.some(function(x){return x.indexOf(k)===0;});}).length;if(hit>=Math.max(2,Math.floor(keys.length/2)))return i;}return -1;}
+(async function(){
+  try{
+    var buf=await (await fetch('template.xlsx')).arrayBuffer();
+    var wb=XLSX.read(new Uint8Array(buf),{type:'array',cellDates:true});
+    var counts={op:0,cost:0,safe:0,svc:0};
+    wb.SheetNames.forEach(function(name){
+      var rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''});
+      if(/^0?2|运.*班次/.test(name)&&counts.__op===undefined){var hi=findHeader(rows,['统计日期','班线代码','运行状态','售票人数','核定座位']);if(hi>=0){for(var i=hi+1;i<rows.length;i++){if(s(rows[i][0]))counts.op++;}counts.__op=1;}}
+      if(/^0?4|成本/.test(name)&&counts.__cost===undefined){var hi=findHeader(rows,['统计月份','总成本','票款收入','行驶里程']);if(hi>=0){for(var j=hi+1;j<rows.length;j++){if(s(rows[j][0]))counts.cost++;}counts.__cost=1;}}
+      if(/^0?5|监控/.test(name)&&counts.__safe===undefined){var hi=findHeader(rows,['统计日期','告警合计','事故起数','车牌号']);if(hi>=0){for(var k=hi+1;k<rows.length;k++){if(s(rows[k][0]))counts.safe++;}counts.__safe=1;}}
+      if(/^0?6|服务/.test(name)&&counts.__svc===undefined){var hi=findHeader(rows,['统计月份','有效投诉','发送旅客','满意度']);if(hi>=0){for(var q=hi+1;q<rows.length;q++){if(s(rows[q][0]))counts.svc++;}counts.__svc=1;}}
+    });
+    document.getElementById('out').textContent='op='+counts.op+' cost='+counts.cost+' safe='+counts.safe+' svc='+counts.svc+'  sheets='+wb.SheetNames.length;
+  }catch(e){document.getElementById('out').textContent='ERROR: '+e.message;}
+})();
+</script>
+</body></html>

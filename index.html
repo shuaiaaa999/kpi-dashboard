@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客运经营六指标驾驶舱 · Bus Ops Cockpit</title>
+<meta name="description" content="公路客运六本账数据模板驱动的经营指标驾驶舱：实载率、正班率与准点率、单车日产值、单位人公里成本、百万车公里事故率、投诉率。">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="bg-scan" aria-hidden="true"></div>
+
+<aside class="nav">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+      <path d="M20 3 L34 11 L34 29 L20 37 L6 29 L6 11 Z" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+      <path d="M20 8 L29 13 L29 27 L20 32 L11 27 L11 13 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+      <rect x="14.5" y="14" width="11" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <circle cx="16.6" cy="25.4" r="1.3" fill="currentColor"/>
+      <circle cx="23.4" cy="25.4" r="1.3" fill="currentColor"/>
+    </svg>
+    <div class="brand-txt">
+      <div class="brand-t">客运经营</div>
+      <div class="brand-s">六指标驾驶舱</div>
+    </div>
+  </div>
+
+  <nav id="navList" class="nav-list" aria-label="模块导航"></nav>
+
+  <div class="nav-foot">
+    <div class="nf-line"></div>
+    <div class="nf-k">数据模板</div>
+    <div class="nf-v">六本账报表体系 v1</div>
+    <div class="nf-k">指标口径</div>
+    <div class="nf-v">6 项 · 全公式推导</div>
+  </div>
+</aside>
+
+<main class="stage">
+  <header class="topbar">
+    <div class="ts-left">
+      <span class="dot" id="statusDot"></span>
+      <div class="ts-txt">
+        <div class="ts-t" id="dataTitle">样例数据已载入</div>
+        <div class="ts-s" id="dataSub">集团总部 + 5 家分公司 · 虚拟演示数据</div>
+      </div>
+    </div>
+    <div class="ts-right">
+      <button class="btn ghost" id="btnSample">载入样例</button>
+      <button class="btn gold" id="btnImport">导入报表</button>
+      <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+    </div>
+  </header>
+
+  <div id="view" class="view"></div>
+
+  <footer class="foot">
+    <span>口径取自《公路客运六本账报表体系》— 运 / 收 / 本 / 安 / 服 / 资</span>
+    <span class="foot-r">阈值均为内控参考值，可在 app.js 的 BENCH 中调整</span>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/echarts.min.js"></script>
+<script src="assets/vendor/xlsx.full.min.js"></script>
+<script src="assets/sample-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
